@@ -1,0 +1,419 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1">&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1">&lt;title&gt;PM Tracker&lt;/title&gt;</p>
+<p class="p1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{--bg:#f2f2f7;--card:#fff;--primary:#007aff;--red:#ff3b30;--orange:#ff9500;--green:#34c759;--text:#000;--sub:#6e6e73;--border:#e5e5ea}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.header{background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px 8px;position:sticky;top:0;z-index:100}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.header h1{font-size:20px;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.excel-btn{background:#1d6f42;color:#fff;border:none;border-radius:10px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-bar{display:flex;align-items:center;background:var(--bg);border-radius:10px;padding:8px 12px;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.search-bar input{border:none;background:transparent;font-size:15px;flex:1;outline:none;color:var(--text)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stats{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat-chip{background:var(--card);border-radius:10px;padding:8px 14px;font-size:13px;white-space:nowrap;border-left:4px solid var(--border)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat-chip span{font-weight:700;font-size:18px;display:block}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat-chip.red{border-color:var(--red)}.stat-chip.orange{border-color:var(--orange)}.stat-chip.green{border-color:var(--green)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tab{flex:1;padding:10px;text-align:center;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tab.active{color:var(--primary);border-color:var(--primary)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sort-row{display:flex;gap:8px;padding:10px 16px 4px;overflow-x:auto}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sort-btn{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--card);cursor:pointer;white-space:nowrap;color:var(--sub)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sort-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.list{padding:12px 16px;display:flex;flex-direction:column;gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:5px solid var(--border)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card.overdue{border-color:var(--red)}.card.soon{border-color:var(--orange)}.card.ok{border-color:var(--green)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.eq-name{font-size:15px;font-weight:600;flex:1;margin-right:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge.overdue{background:#fff0ef;color:var(--red)}.badge.soon{background:#fff8f0;color:var(--orange)}.badge.ok{background:#f0fff4;color:var(--green)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.info-item label{font-size:11px;color:var(--sub);display:block}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.info-item span{font-size:13px;font-weight:500}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card-actions{display:flex;gap:8px;margin-top:10px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-sm{flex:1;padding:7px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-pm{background:var(--primary);color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-edit{background:var(--bg);color:var(--text)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-del{background:#fff0ef;color:var(--red);flex:0;padding:7px 12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.empty{text-align:center;padding:60px 20px;color:var(--sub)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.empty .icon{font-size:48px;margin-bottom:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.fab{position:fixed;bottom:24px;right:20px;width:56px;height:56px;border-radius:28px;background:var(--primary);color:#fff;font-size:28px;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,122,255,.4);display:flex;align-items:center;justify-content:center;z-index:200}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:flex-end}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.overlay.show{display:flex}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal{background:var(--card);border-radius:20px 20px 0 0;padding:20px 20px 40px;width:100%;max-height:85vh;overflow-y:auto}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal h2{font-size:18px;font-weight:700;margin-bottom:16px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal label{font-size:13px;color:var(--sub);display:block;margin-bottom:4px;margin-top:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal input{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;background:var(--bg);color:var(--text);outline:none}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal input:focus{border-color:var(--primary)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.modal-btns{display:flex;gap:10px;margin-top:20px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-primary{flex:2;padding:13px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.btn-cancel{flex:1;padding:13px;background:var(--bg);color:var(--text);border:none;border-radius:10px;font-size:16px;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.col-select{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:15px;background:var(--bg);color:var(--text);margin-top:4px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px;display:block;overflow-x:auto}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview-table th{background:var(--bg);padding:6px 8px;text-align:left;border:1px solid var(--border);white-space:nowrap}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.preview-table td{padding:5px 8px;border:1px solid var(--border);white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.import-note{background:#f0fff4;border-radius:10px;padding:10px 12px;font-size:13px;color:#1d6f42;margin-bottom:12px}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="header-top"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;⚙️ PM Tracker&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="excel-btn" onclick="document.getElementById('xlFile').click()"&gt;📊 Upload Excel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="file" id="xlFile" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFile(this)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="search-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span&gt;🔍&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="searchInput" placeholder="Search equipment..." oninput="render()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="stats" id="statsBar"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="sort-row" id="sortRow"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div class="tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tab active" onclick="setTab('all',this)"&gt;All&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tab" onclick="setTab('overdue',this)"&gt;Overdue&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tab" onclick="setTab('soon',this)"&gt;Due Soon&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="tab" onclick="setTab('ok',this)"&gt;OK&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div class="list" id="list"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;button class="fab" onclick="openAdd()"&gt;+&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Add/Edit Modal --&gt;</p>
+<p class="p1">&lt;div class="overlay" id="modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 id="modalTitle"&gt;Add Equipment&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Equipment Name *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="text" id="fName" placeholder="e.g. BC 1A"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Last PM Done Date *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="date" id="fDate"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Next PM Due Date *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="date" id="fNextDate"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-cancel" onclick="closeModal()"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-primary" onclick="saveEquipment()"&gt;Save&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Column Mapper Modal --&gt;</p>
+<p class="p1">&lt;div class="overlay" id="mapModal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;📊 Map Excel Columns&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="import-note"&gt;💡 Tip: Your file has Equipment Name in col A, Last PM Done Days &amp;amp; Next Due Date near the end.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="overflow-x:auto"&gt;&lt;table class="preview-table" id="previewTable"&gt;&lt;/table&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Equipment Name column *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select class="col-select" id="colName"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Last PM Done Date column *&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select class="col-select" id="colDate"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Next PM Due Date column (optional)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;select class="col-select" id="colNext"&gt;&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;label&gt;Default interval if Next PM not set (days)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input type="number" id="mapInterval" value="180" min="1" style="margin-top:4px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-cancel" onclick="closeMapModal()"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-primary" onclick="importMapped()"&gt;Import&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// ── Seed data from your CSV ──</p>
+<p class="p1">const SEED = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 1A","2026-02-02","2026-08-01"],["BC 1B","2026-02-19","2026-08-18"],["BC 2A","2026-02-18","2026-08-17"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 2B","2026-01-29","2026-07-28"],["BC 3A","2026-01-28","2026-07-27"],["BC 3B","2026-01-30","2026-07-29"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 4A","2026-02-21","2026-08-20"],["BC 4B","2026-02-23","2026-08-22"],["BC 5A","2026-02-24","2026-08-23"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 5B","2026-02-25","2026-08-24"],["BC 6A","2026-02-26","2026-08-25"],["BC 6B","2026-03-02","2026-08-29"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 7A","2026-03-02","2026-08-29"],["BC 7B","2026-03-03","2026-08-30"],["BC 8A","2026-03-03","2026-08-30"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 8B","2026-03-04","2026-08-31"],["BC 9A","2026-04-01","2026-09-28"],["BC 9B","2026-03-28","2026-09-24"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 10A","2026-04-13","2026-10-10"],["BC10B","2026-04-13","2026-10-10"],["BC 11A","2026-03-12","2026-09-08"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 11B","2026-03-13","2026-09-09"],["BC 12A","2026-03-14","2026-09-10"],["BC 12B","2026-02-06","2026-08-05"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BC 13A","2026-03-06","2026-09-02"],["BC 13B","2026-01-12","2026-07-11"],["BC 14","2026-03-04","2026-08-31"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CR-1","2026-03-23","2026-09-19"],["CR-2","2026-03-25","2026-09-21"],["CR-3","2026-03-28","2026-09-24"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CR-4","2026-03-31","2026-09-27"],["VSF-1","2026-03-23","2026-06-21"],["VSF-2","2026-03-25","2026-06-23"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["VSF-3","2026-03-27","2026-06-25"],["VSF-4","2026-01-01","2026-04-01"],["BF-1","2026-03-23","2026-06-21"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BF-2","2026-03-25","2026-06-23"],["BF-3","2026-03-26","2026-06-25"],["BF-4","2026-01-01","2026-04-01"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["BF-5","2025-10-19","2026-01-17"],["BF-6","2025-10-19","2026-01-17"],["TTR-1","2026-01-12","2026-04-12"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["TTR-2","2026-01-13","2026-04-13"],["TTR-3","2026-01-09","2026-04-09"],["TTR-4","2026-04-24","2026-07-23"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WT-1 MOTORS","2026-01-27","2026-04-27"],["AF-1 MOTOR","2026-03-23","2026-06-21"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["DC-1 MOTOR","2026-03-24","2026-06-22"],["WT-2 MOTORS","2026-02-12","2026-05-13"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["AF-2 MOTOR","2026-02-12","2026-05-13"],["DC-2 MOTOR","2026-04-24","2026-07-23"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WT-3 MOTORS","2026-03-30","2026-06-28"],["AF-3 MOTOR","2026-03-26","2026-06-24"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["DC-3 MOTOR","2026-03-24","2026-06-22"],["SR-1 BOOM CONV","2025-12-30","2026-03-30"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-1 BOOM LUF","2025-12-30","2026-03-30"],["SR-1 BW","2025-12-30","2026-03-30"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-1 SLEW","2025-12-30","2026-03-30"],["SR-1 TRAVEL","2025-12-30","2026-03-30"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-2 BOOM CONV","2025-12-19","2026-03-19"],["SR-2 BOOM LUF","2025-12-19","2026-03-19"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-2 BW","2025-12-19","2026-03-19"],["SR-2 SLEW","2025-12-19","2026-03-19"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-2 TRAVEL","2025-12-19","2026-03-19"],["COMPR-1 PH-A","2026-01-23","2026-04-23"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["COMPR-2 PH-A","2026-01-26","2026-04-26"],["SERVICE WTR PP-1A PH-A","2026-01-21","2026-04-21"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SERVICE WTR PP-1B PH-A","2026-01-22","2026-04-22"],["STOCKPIL DS PP-1A PH-A","2026-01-19","2026-04-19"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["STOCKPIL DS PP-1B PH-A","2026-01-27","2026-04-27"],["WTDS WTR PP-1A PH-A","2026-01-27","2026-04-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WTDS WTR PP-1B PH-A","2026-01-27","2026-04-27"],["CW PP-1A PH-B","2026-01-02","2026-04-02"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CW PP-1B PH-B","2026-01-03","2026-04-03"],["COMPR-1 PH-B","2026-01-30","2026-04-30"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["COMPR-2 PH-B","2026-02-02","2026-05-03"],["POTABLE WTR PP-1A PH-B","2026-01-12","2026-04-12"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["POTABLE WTR PP-1B PH-B","2026-01-13","2026-04-13"],["SERVICE WTR PP-1A PH-B","2026-01-14","2026-04-14"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SERVICE WTR PP-1B PH-B","2026-01-15","2026-04-15"],["DFDS PP-1A PH-B","2026-01-06","2026-04-06"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["DFDS PP-1B PH-B","2026-01-07","2026-04-07"],["ILMS-1","2026-02-18","2026-05-19"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["ILMS-2","2026-01-29","2026-04-29"],["ILMS-3","2026-03-06","2026-06-04"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["ILMS-4","2026-02-23","2026-05-24"],["ILMS-5","2026-03-12","2026-06-10"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["ILMS-6","2026-03-13","2026-06-11"],["SM-1","2026-03-02","2026-05-31"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SM-2","2026-02-23","2026-05-24"],["SM-3","2026-02-27","2026-05-28"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CRH ELEVATOR","2026-03-01","2026-05-30"],["TP-6 ELEVATOR","2026-03-01","2026-05-30"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["HT TRF-1","2025-06-11","2026-06-11"],["HT TRF-2","2025-01-23","2026-01-23"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1B CRH LT TRF-1","2025-12-28","2026-12-28"],["MCC-1B CRH LT TRF-2","2025-10-30","2026-10-30"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1B CRH LT TRF-3","2025-11-06","2026-11-06"],["MCC-1A WT LT TRF-1","2025-10-25","2026-10-25"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1A WT LT TRF-2","2025-11-05","2026-11-05"],["MCC-1A WT LT TRF-3","2025-06-27","2026-06-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1D Bunker Service TRF-1","2025-11-12","2026-11-12"],["MCC-1D Bunker Service TRF-2","2025-11-08","2026-11-08"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR TRF-1","2026-03-12","2027-03-12"],["SR TRF-2","2025-11-12","2026-11-12"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["Locoshed LT Trf-1","2025-06-03","2026-06-03"],["Locoshed LT Trf-2","2025-06-16","2026-06-16"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1A I/C-1","2025-10-25","2026-04-23"],["MCC-1A I/C-2","2025-01-09","2025-07-08"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1A I/C-3","2025-01-10","2025-07-09"],["MCC-1A I/C-4","2025-05-14","2025-11-10"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1B I/C-2","2025-01-21","2025-07-20"],["MCC-1B I/C-3","2025-01-15","2025-07-14"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1B I/C-4","2025-10-31","2026-04-29"],["SR-1 I/C","2025-12-22","2026-06-20"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-2 I/C","2025-10-01","2026-03-30"],["MCC-1A Section-A","2025-08-05","2026-08-05"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1B Section-A","2025-04-24","2026-04-24"],["MCC-1B Section-B","2025-04-24","2026-04-24"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1C Section-A","2026-03-19","2027-03-19"],["MCC-1C Section-B","2026-03-27","2027-03-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["MCC-1D Section-A","2026-04-03","2027-04-03"],["MCC-1D Section-B","2026-04-13","2027-04-13"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-1 MCC","2025-07-14","2026-07-14"],["SR-2 MCC","2025-08-19","2026-08-19"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CSSP Section-A","2026-04-09","2027-04-09"],["CSSP Section-B","2026-04-10","2027-04-10"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["Locoshed MCC Section-A","2025-07-14","2026-07-14"],["Locoshed MCC Section-B","2025-08-19","2026-08-19"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WAGON TIPPLER DRIVE MOTOR -1 (WT-1)","2025-09-09","2026-09-09"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WAGON TIPPLER DRIVE MOTOR -1 (WT-2)","2025-01-23","2026-01-23"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SIDE ARM CHARGER MOTOR-1(SAC-1) (WT-1)","2025-09-27","2026-09-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WAGON TIPPLER DRIVE MOTOR-2 (WT-1)","2025-09-27","2026-09-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SIDE ARM CHARGER MOTOR-2(SAC-1) (WT-1)","2025-09-27","2026-09-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WAGON TIPPLER DRIVE MOTOR-2 (WT-2)","2025-09-27","2026-09-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WAGON TIPPLER DRIVE MOTOR -1 (WT-3)","2025-01-06","2026-01-06"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["WAGON TIPPLER DRIVE MOTOR -2 (WT-3)","2026-04-15","2027-04-15"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SIDE ARM CHARGER MOTOR-1(SAC-2) (WT-2) D1","2026-04-10","2027-04-10"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SIDE ARM CHARGER MOTOR-2(SAC-2) (WT-2) D2","2025-01-24","2026-01-24"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SIDE ARM CHARGER MOTOR-1(SAC-3) (WT-3)","2025-01-07","2026-01-07"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SIDE ARM CHARGER MOTOR-2(SAC-3) (WT-3)","2025-04-11","2026-04-11"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CW-1 (COOLING WATER) (W)","2025-01-10","2026-01-10"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CW-1(COOLING WATER (S) (CW-1B)","2025-01-13","2026-01-13"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["FAN FOR DE SYSTEM-2 FOR CRH","2025-02-03","2026-02-03"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["SR-1 Bucket Wheel","2025-12-22","2026-12-22"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["CWS-2 MOTOR (WORKING)","2025-01-29","2026-01-29"],["CWS-2 MOTOR (S)","2025-01-27","2026-01-27"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["DFDS COMP-2 Standby","2025-04-08","2025-07-07"],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>["DE-2 RECIRC PUMP (W)","2025-07-16","2025-10-14"],</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">let data = JSON.parse(localStorage.getItem('pmData2') || 'null');</p>
+<p class="p1">if(!data){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>data = SEED.map(([name,lastPm,nextPm])=&gt;({</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: Date.now().toString()+Math.random(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>name, lastPm, nextPm,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>interval: Math.round((new Date(nextPm)-new Date(lastPm))/86400000)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem('pmData2', JSON.stringify(data));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">let editId=null, activeTab='all', sortMode='status';</p>
+<p class="p1">let xlRows=[], xlHeaders=[];</p>
+<p class="p2"><br></p>
+<p class="p1">function save(){localStorage.setItem('pmData2',JSON.stringify(data))}</p>
+<p class="p1">function today(){return new Date().toISOString().split('T')[0]}</p>
+<p class="p1">function daysDiff(s){const d=new Date(s),t=new Date();t.setHours(0,0,0,0);return Math.floor((t-d)/86400000)}</p>
+<p class="p1">function addDays(s,n){const d=new Date(s);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0]}</p>
+<p class="p1">function fmtDate(s){if(!s)return'-';const[y,m,d]=s.split('-');return`${d}/${m}/${y}`}</p>
+<p class="p2"><br></p>
+<p class="p1">function parseDate(val){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!val&amp;&amp;val!==0)return null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(typeof val==='number'){const d=new Date(Math.round((val-25569)*86400000));return d.toISOString().split('T')[0]}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s=String(val).trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}$/.test(s)){const p=s.split(/[\/\-]/);return`${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// "12-Mar-2025" style</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const months={jan:'01',feb:'02',mar:'03',apr:'04',may:'05',jun:'06',jul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m=/^(\d{1,2})-([A-Za-z]{3})-(\d{4})$/.exec(s);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(m)return`${m[3]}-${months[m[2].toLowerCase()]}-${m[1].padStart(2,'0')}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const d=new Date(s);if(!isNaN(d))return d.toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return null;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getStatus(eq){const d=daysDiff(eq.nextPm);return d&gt;0?'overdue':d&gt;-30?'soon':'ok'}</p>
+<p class="p1">function statusLabel(eq){const d=daysDiff(eq.nextPm);return d&gt;0?`${d}d overdue`:d===0?'Due today':`${-d}d left`}</p>
+<p class="p1">function setTab(t,el){activeTab=t;document.querySelectorAll('.tab').forEach(x=&gt;x.classList.remove('active'));el.classList.add('active');render()}</p>
+<p class="p2"><br></p>
+<p class="p1">const sorts=[{k:'status',l:'By Status'},{k:'name',l:'A–Z'},{k:'nextPm',l:'Next PM'},{k:'lastPm',l:'Last PM'}];</p>
+<p class="p1">function renderSortRow(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('sortRow').innerHTML=sorts.map(s=&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`&lt;button class="sort-btn${sortMode===s.k?' active':''}" onclick="sortMode='${s.k}';renderSortRow();render()"&gt;${s.l}&lt;/button&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">  </span>).join('');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function render(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const q=document.getElementById('searchInput').value.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let items=data.map(eq=&gt;({...eq,status:getStatus(eq)}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(activeTab!=='all')items=items.filter(x=&gt;x.status===activeTab);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(q)items=items.filter(x=&gt;x.name.toLowerCase().includes(q));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>items.sort((a,b)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(sortMode==='name')return a.name.localeCompare(b.name);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(sortMode==='nextPm')return a.nextPm.localeCompare(b.nextPm);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(sortMode==='lastPm')return a.lastPm.localeCompare(b.lastPm);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return{overdue:0,soon:1,ok:2}[a.status]-{overdue:0,soon:1,ok:2}[b.status];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const all=data.map(x=&gt;({...x,status:getStatus(x)}));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ov=all.filter(x=&gt;x.status==='overdue').length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sn=all.filter(x=&gt;x.status==='soon').length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ok=all.filter(x=&gt;x.status==='ok').length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('statsBar').innerHTML=`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-chip red"&gt;&lt;span&gt;${ov}&lt;/span&gt;Overdue&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-chip orange"&gt;&lt;span&gt;${sn}&lt;/span&gt;Due Soon ≤30d&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-chip green"&gt;&lt;span&gt;${ok}&lt;/span&gt;OK&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-chip"&gt;&lt;span&gt;${data.length}&lt;/span&gt;Total&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!items.length){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('list').innerHTML=`&lt;div class="empty"&gt;&lt;div class="icon"&gt;${data.length?'🔍':'⚙️'}&lt;/div&gt;&lt;p&gt;${data.length?'No results found':'No equipment yet.'}&lt;/p&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('list').innerHTML=items.map(eq=&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card ${eq.status}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-top"&gt;&lt;div class="eq-name"&gt;${eq.name}&lt;/div&gt;&lt;div class="badge ${eq.status}"&gt;${statusLabel(eq)}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="info-item"&gt;&lt;label&gt;Last PM&lt;/label&gt;&lt;span&gt;${fmtDate(eq.lastPm)}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="info-item"&gt;&lt;label&gt;Days Since PM&lt;/label&gt;&lt;span&gt;${daysDiff(eq.lastPm)}d&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="info-item"&gt;&lt;label&gt;Next PM Due&lt;/label&gt;&lt;span&gt;${fmtDate(eq.nextPm)}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="info-item"&gt;&lt;label&gt;Interval&lt;/label&gt;&lt;span&gt;${eq.interval||180}d&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-actions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-sm btn-pm" onclick="markPM('${eq.id}')"&gt;✓ Mark PM Done&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-sm btn-edit" onclick="openEdit('${eq.id}')"&gt;Edit&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="btn-sm btn-del" onclick="delEq('${eq.id}')"&gt;🗑&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`).join('');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ── Excel / CSV Upload ──</p>
+<p class="p1">function handleFile(input){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const file=input.files[0];if(!file)return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reader=new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>reader.onload=e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let rows;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(file.name.endsWith('.csv')){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const text=e.target.result;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rows=text.split('\n').map(l=&gt;l.split(',').map(c=&gt;c.trim().replace(/^"|"$/g,'')));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const wb=XLSX.read(e.target.result,{type:'binary',cellDates:false});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ws=wb.Sheets[wb.SheetNames[0]];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(rows.length&lt;2){alert('File seems empty.');return;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>xlHeaders=rows[0].map((h,i)=&gt;h||`Col ${i+1}`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>xlRows=rows.slice(1).filter(r=&gt;r.some(c=&gt;c!==''));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>openMapModal();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(file.name.endsWith('.csv'))reader.readAsText(file);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else reader.readAsBinaryString(file);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input.value='';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function openMapModal(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cols=xlHeaders;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let html=`&lt;tr&gt;${cols.map(h=&gt;`&lt;th&gt;${h}&lt;/th&gt;`).join('')}&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>xlRows.slice(0,3).forEach(r=&gt;{html+=`&lt;tr&gt;${cols.map((_,i)=&gt;`&lt;td&gt;${r[i]??''}&lt;/td&gt;`).join('')}&lt;/tr&gt;`});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('previewTable').innerHTML=html;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const opts=`&lt;option value=""&gt;-- None --&lt;/option&gt;`+cols.map((h,i)=&gt;`&lt;option value="${i}"&gt;${h}&lt;/option&gt;`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>['colName','colDate','colNext'].forEach(id=&gt;document.getElementById(id).innerHTML=opts);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// auto-guess</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cols.forEach((h,i)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const l=h.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/motor|name|equip|desc|machine|asset/i.test(l))document.getElementById('colName').value=i;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/last.*pm|pm.*done|last.*date|done.*date/i.test(l))document.getElementById('colDate').value=i;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/next|due/i.test(l))document.getElementById('colNext').value=i;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('mapModal').classList.add('show');</p>
+<p class="p1">}</p>
+<p class="p1">function closeMapModal(){document.getElementById('mapModal').classList.remove('show')}</p>
+<p class="p2"><br></p>
+<p class="p1">function importMapped(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ni=document.getElementById('colName').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const di=document.getElementById('colDate').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nxi=document.getElementById('colNext').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const defInterval=parseInt(document.getElementById('mapInterval').value)||180;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(ni===''){alert('Select Equipment Name column.');return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(di===''){alert('Select Last PM Date column.');return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let added=0,skipped=0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>xlRows.forEach(row=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const name=String(row[ni]||'').trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!name){skipped++;return;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lastPm=parseDate(row[di]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!lastPm){skipped++;return;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const nextPm=nxi!==''?parseDate(row[nxi])||addDays(lastPm,defInterval):addDays(lastPm,defInterval);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const interval=Math.round((new Date(nextPm)-new Date(lastPm))/86400000);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ex=data.find(x=&gt;x.name.toLowerCase()===name.toLowerCase());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(ex){ex.lastPm=lastPm;ex.nextPm=nextPm;ex.interval=interval;added++;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else{data.push({id:Date.now().toString()+Math.random(),name,lastPm,nextPm,interval});added++;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>save();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>alert(`✅ Imported ${added} equipment.${skipped?` ${skipped} rows skipped.`:''}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>closeMapModal();render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">// ── Manual Add/Edit ──</p>
+<p class="p1">function openAdd(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>editId=null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('modalTitle').textContent='Add Equipment';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fName').value='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fDate').value=today();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fNextDate').value=addDays(today(),180);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('modal').classList.add('show');</p>
+<p class="p1">}</p>
+<p class="p1">function openEdit(id){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const eq=data.find(x=&gt;x.id===id);if(!eq)return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>editId=id;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('modalTitle').textContent='Edit Equipment';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fName').value=eq.name;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fDate').value=eq.lastPm;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('fNextDate').value=eq.nextPm;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('modal').classList.add('show');</p>
+<p class="p1">}</p>
+<p class="p1">function closeModal(){document.getElementById('modal').classList.remove('show')}</p>
+<p class="p1">function saveEquipment(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const name=document.getElementById('fName').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lastPm=document.getElementById('fDate').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nextPm=document.getElementById('fNextDate').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!name||!lastPm||!nextPm){alert('Please fill all fields.');return;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const interval=Math.round((new Date(nextPm)-new Date(lastPm))/86400000);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(editId){const i=data.findIndex(x=&gt;x.id===editId);data[i]={...data[i],name,lastPm,nextPm,interval};}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else data.push({id:Date.now().toString(),name,lastPm,nextPm,interval});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>save();closeModal();render();</p>
+<p class="p1">}</p>
+<p class="p1">function markPM(id){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const eq=data.find(x=&gt;x.id===id);if(!eq)return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const t=today();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>eq.lastPm=t;eq.nextPm=addDays(t,eq.interval||180);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>save();render();</p>
+<p class="p1">}</p>
+<p class="p1">function delEq(id){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!confirm('Delete this equipment?'))return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>data=data.filter(x=&gt;x.id!==id);save();render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">renderSortRow();render();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
